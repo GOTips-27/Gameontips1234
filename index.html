@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>GameOnTips1234 | Indian Horse Racing & Cricket Analysis</title>
-<meta name="description" content="Independent Indian horse racing and cricket analysis. Informational content only.">
+<title>GameOnTips1234 | Indian Horse Racing</title>
+<meta name="description" content="Indian horse racing analysis and meeting PDF reports from GameOnTips1234.">
 
 <style>
 :root {
@@ -15,9 +16,9 @@
   --white:#f5f6f8;
   --muted:#b8c2d1;
   --line:#344158;
-  --green:#54c78a;
 }
 * { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
   margin:0;
   background:var(--bg);
@@ -40,18 +41,19 @@ header {
   font-weight:bold;
   color:var(--gold);
 }
-nav { display:flex; gap:18px; flex-wrap:wrap; }
+nav { display:flex; gap:17px; flex-wrap:wrap; }
+nav a { color:white; font-size:14px; text-decoration:none; }
 a { color:var(--gold); text-decoration:none; }
-nav a { color:white; font-size:14px; }
+a:hover { text-decoration:underline; }
 .hero {
   text-align:center;
   padding:65px 18px 55px;
-  background:linear-gradient(135deg,#172943,#101827);
+  background:linear-gradient(135deg,#1c304b,#101827);
 }
 .hero h1 {
-  font-size:clamp(28px,6vw,46px);
+  font-size:clamp(29px,6vw,46px);
   color:var(--gold);
-  margin:8px 0;
+  margin:12px 0;
 }
 .hero p {
   max-width:720px;
@@ -61,7 +63,7 @@ nav a { color:white; font-size:14px; }
 .tag {
   display:inline-block;
   border:1px solid var(--gold);
-  padding:7px 13px;
+  padding:6px 13px;
   border-radius:25px;
   color:var(--gold);
   font-size:12px;
@@ -82,46 +84,35 @@ h2 { color:var(--gold); margin-top:0; }
 h3 { color:#f5d98d; }
 .muted { color:var(--muted); }
 .card {
-  padding:16px;
-  margin:13px 0;
+  padding:17px;
+  margin:14px 0;
   background:#111c2d;
   border:1px solid var(--line);
   border-radius:10px;
 }
-button {
+.button {
+  display:inline-block;
   background:var(--gold);
   color:#151515;
-  border:0;
   border-radius:7px;
-  padding:11px 16px;
+  padding:10px 15px;
   font-weight:bold;
-  cursor:pointer;
-  margin:5px 4px 5px 0;
+  margin:5px 5px 5px 0;
 }
-button.secondary {
+.button.secondary {
   background:#35445d;
   color:white;
 }
-input,textarea,select {
-  width:100%;
-  padding:12px;
-  margin:7px 0 13px;
-  border:1px solid #526078;
-  border-radius:7px;
-  background:#0e1929;
-  color:white;
-  font:inherit;
+.empty {
+  padding:15px;
+  border:1px dashed #53627a;
+  border-radius:9px;
+  color:var(--muted);
 }
-textarea { min-height:150px; }
-label { font-size:14px; color:var(--muted); }
-.status {
-  padding:10px;
-  background:#101b2b;
-  border-radius:7px;
-  margin:10px 0;
-  overflow-wrap:anywhere;
+.meeting-date {
+  font-size:13px;
+  color:var(--muted);
 }
-.best { color:#8ee2b0; font-weight:bold; }
 footer {
   text-align:center;
   padding:30px 15px;
@@ -129,459 +120,213 @@ footer {
   color:var(--muted);
   font-size:13px;
 }
-.hidden { display:none; }
-.small { font-size:13px; }
+.social {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.notice { font-size:13px; color:var(--muted); }
+@media(max-width:600px) {
+  header { justify-content:center; }
+  nav { justify-content:center; }
+  section { padding:18px; }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="brand">GameOnTips1234</div>
+  <div class="brand">♞ GAMEONTIPS1234</div>
   <nav>
-    <a href="#racing">Horse Racing</a>
-    <a href="#cricket">Cricket</a>
-    <a href="#about">About</a>
+    <a href="#upcoming">Upcoming Races</a>
+    <a href="#latest">Latest PDF</a>
+    <a href="#records">Past Records</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <div class="hero">
-  <div class="tag">INDIAN SPORTS ANALYSIS</div>
+  <div class="tag">INDIAN HORSE RACING ANALYSIS</div>
   <h1>GameOnTips1234</h1>
   <p>
-    Clear, independent analysis of Indian horse racing and cricket.
-    Informational content only — no bookmaker links, betting transactions
-    or guaranteed results.
+    Indian horse racing meeting analysis, race selections
+    and PDF reports. Upcoming meetings and completed
+    race records are kept separately.
   </p>
-  <a href="#racing"><button>Explore Analysis</button></a>
+  <a class="button" href="#latest">View Latest PDF</a>
+  <a class="button secondary" href="#upcoming">Upcoming Meetings</a>
 </div>
 
 <main>
 
-<section id="racing">
-  <p class="tag">OUR FIRST PRIORITY</p>
-  <h2>Indian Horse Racing Analysis</h2>
+<!-- UPCOMING MEETINGS -->
+<section id="upcoming">
+  <div class="tag">UPCOMING MEETINGS</div>
+  <h2>Upcoming Races</h2>
   <p class="muted">
-    Race-by-race and horse-by-horse analysis covering Indian racecourses.
+    Upcoming Indian race meetings will be listed here.
+    Approved analysis PDFs will be added when ready.
   </p>
-  <div id="racingList">
-    <p class="muted">Loading Indian horse-racing analysis...</p>
+
+  <div class="empty">
+    No upcoming meeting has been added yet.
+    Please check again soon.
   </div>
+
+  <!--
+  TO ADD AN UPCOMING MEETING, COPY THIS CARD:
+
+  <div class="card">
+    <h3>Bangalore Race Meeting</h3>
+    <p class="meeting-date">Meeting date: 5 December 2026</p>
+    <p>Analysis is being prepared.</p>
+  </div>
+
+  -->
 </section>
 
-<section id="cricket">
-  <p class="tag">SECOND SECTION</p>
-  <h2>Cricket Analysis</h2>
+<!-- LATEST PDF -->
+<section id="latest">
+  <div class="tag">LATEST PUBLICATION</div>
+  <h2>Latest Race Meeting PDF</h2>
   <p class="muted">
-    Match context, team comparisons, player analysis and explanations.
+    Find our newest approved meeting analysis here.
   </p>
-  <div id="cricketList">
-    <p class="muted">Loading cricket analysis...</p>
+
+  <div class="empty">
+    No latest meeting PDF has been published yet.
   </div>
+
+  <!--
+  WHEN A NEW PDF IS READY, REPLACE THE EMPTY MESSAGE
+  WITH A CARD LIKE THIS:
+
+  <div class="card">
+    <h3>Mysore Race Meeting</h3>
+    <p class="meeting-date">2 December 2026</p>
+    <a class="button" href="pdfs/mysore-02-dec-2026.pdf"
+       target="_blank">View / Download PDF</a>
+  </div>
+
+  -->
 </section>
 
+<!-- COMPLETED MEETINGS ARCHIVE -->
+<section id="records">
+  <div class="tag">COMPLETED MEETINGS</div>
+  <h2>Past Race Records</h2>
+  <p class="muted">
+    All completed meeting reports will remain here,
+    organised by Indian racecourse and meeting date.
+  </p>
+
+  <h3>Mysore</h3>
+  <div class="empty">
+    No Mysore PDF records added yet.
+  </div>
+
+  <h3>Bangalore</h3>
+  <div class="empty">
+    No Bangalore PDF records added yet.
+  </div>
+
+  <h3>Hyderabad</h3>
+  <div class="empty">
+    No Hyderabad PDF records added yet.
+  </div>
+
+  <h3>Mumbai</h3>
+  <div class="empty">
+    No Mumbai PDF records added yet.
+  </div>
+
+  <h3>Kolkata</h3>
+  <div class="empty">
+    No Kolkata PDF records added yet.
+  </div>
+
+  <!--
+  TO ADD A COMPLETED MEETING, REPLACE THE EMPTY MESSAGE
+  UNDER THE CORRECT RACECOURSE WITH A CARD:
+
+  <div class="card">
+    <h3>Mysore Race Meeting</h3>
+    <p class="meeting-date">2 December 2026</p>
+    <a class="button" href="pdfs/mysore-02-dec-2026.pdf"
+       target="_blank">View / Download PDF</a>
+  </div>
+
+  -->
+</section>
+
+<!-- ABOUT -->
 <section id="about">
   <h2>About GameOnTips1234</h2>
   <p>
-    GameOnTips1234 publishes English-language analysis covering Indian
-    horse racing and cricket. Content is for general information and
-    discussion. We do not operate betting services, accept wagers or
-    provide bookmaker links. No result is guaranteed.
+    GameOnTips1234 publishes English-language analysis
+    of Indian horse racing meetings. Each meeting report
+    is provided as a PDF for easy viewing and reference.
+    Content is informational only. No result is guaranteed.
   </p>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
-  <h2>Get in touch</h2>
+  <h2>Contact & Follow Us</h2>
+
   <p>
-    For general enquiries and website support, email us:
-  </p>
-  <p>
+    Email:
     <a href="mailto:Gameontips1234@gmail.com">
       Gameontips1234@gmail.com
     </a>
   </p>
-</section>
 
-<section id="terms">
-  <h2>Terms of Use</h2>
-  <p>
-    All material is provided for general information and analysis only.
-    It is not financial advice, a guarantee or an instruction to place
-    a bet. Users are responsible for checking information and complying
-    with laws that apply where they live. No outcome is guaranteed.
-  </p>
-</section>
+  <div class="social">
+    <a class="button"
+       href="https://www.instagram.com/gameontips1234/"
+       target="_blank" rel="noopener">
+      Instagram
+    </a>
 
-<section id="privacy">
-  <h2>Privacy</h2>
-  <p>
-    This website does not currently offer public visitor accounts or
-    an on-site payment facility. If you email us, we receive the
-    information you choose to include and use it to respond.
-    Technical information may be processed by the website hosting
-    and security provider to operate and protect the service.
-    Do not email passwords or payment-card details.
-  </p>
-  <p>
-    For privacy questions, contact
-    <a href="mailto:Gameontips1234@gmail.com">
-      Gameontips1234@gmail.com
-    </a>.
-    This draft notice should be reviewed and completed with the
-    operator's legal details before any wider launch.
-  </p>
-</section>
-
-<section id="admin">
-  <h2>Administrator Access</h2>
-  <p class="muted">
-    Only approved tips appear publicly. All new submissions remain
-    pending until you approve them.
-  </p>
-
-  <label for="adminKey">Admin API Key Login</label>
-  <input
-    id="adminKey"
-    type="password"
-    placeholder="Enter your administrator API key"
-    autocomplete="off"
-  >
-
-  <button onclick="login()">Login</button>
-  <button class="secondary" onclick="logout()">Logout</button>
-
-  <div id="adminStatus" class="status">Not logged in.</div>
-
-  <div id="adminTools" class="hidden">
-
-    <h3>Bulk Upload Tips</h3>
-    <p class="small muted">
-      Paste valid JSON containing a "tips" array. New tips are saved
-      as pending and must be approved below.
-    </p>
-
-    <textarea
-      id="bulkJson"
-      placeholder='{"tips":[{"sport":"cricket","title":"Example match analysis","date":"2026-11-28","teams":["Team A","Team B"],"analysis":"Match context and analysis.","tips":[{"category":"Player analysis","selection":"Example player","explanation":"Reason for this analysis."}]}]}'
-    ></textarea>
-
-    <button onclick="uploadBulk()">Upload Tips</button>
-    <button class="secondary" onclick="loadAdminTips()">
-      Refresh Admin List
-    </button>
-
-    <div id="uploadStatus" class="status"></div>
-
-    <h3>Review Submitted Tips</h3>
-    <div id="adminList">Press Refresh Admin List.</div>
-
+    <a class="button secondary"
+       href="https://chat.whatsapp.com/Jn4ekiShZRFBJ93BonVQYM?s=sw%26p=a%26iam=2"
+       target="_blank" rel="noopener">
+      WhatsApp Group
+    </a>
   </div>
+</section>
+
+<!-- IMPORTANT INFORMATION -->
+<section id="terms">
+  <h2>Important Information</h2>
+  <p class="notice">
+    All content is provided for general information and
+    analysis only. No result is guaranteed. GameOnTips1234
+    does not accept bets or operate a betting service.
+    Please follow the laws and age restrictions that apply
+    where you live.
+  </p>
 </section>
 
 </main>
 
 <footer>
-  <strong>GameOnTips1234</strong><br>
-  Indian Horse Racing Analysis · Cricket Analysis<br>
-  Contact:
+  <strong>♞ GAMEONTIPS1234</strong><br>
+  Indian Horse Racing Analysis · PDF Reports<br>
   <a href="mailto:Gameontips1234@gmail.com">
     Gameontips1234@gmail.com
-  </a><br>
-  <a href="#about">About</a> ·
-  <a href="#terms">Terms</a> ·
-  <a href="#privacy">Privacy</a><br><br>
-  Informational analysis only. No bookmaker links, wagering facility
-  or guaranteed results.<br>
-  Only tips approved by the administrator are published.
+  </a>
+  <br><br>
+  <a href="#upcoming">Upcoming Races</a> ·
+  <a href="#latest">Latest PDF</a> ·
+  <a href="#records">Past Records</a> ·
+  <a href="#contact">Contact</a>
+  <p class="notice">
+    Informational analysis only. No guaranteed results.
+  </p>
 </footer>
-
-<script>
-const API = "";
-let adminKey = "";
-
-function el(id) {
-  return document.getElementById(id);
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-async function getTips(sport) {
-  const target = sport === "horse_racing"
-    ? "racingList"
-    : "cricketList";
-
-  try {
-    const response = await fetch(
-      API + "/api/tips?sport=" + encodeURIComponent(sport)
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Unable to load tips");
-    }
-
-    if (!result.data || result.data.length === 0) {
-      el(target).innerHTML =
-        '<p class="muted">No approved analysis published yet. Please check again soon.</p>';
-      return;
-    }
-
-    el(target).innerHTML = result.data.map(renderTip).join("");
-
-  } catch (error) {
-    el(target).innerHTML =
-      '<p class="muted">Analysis is temporarily unavailable. Please try again later.</p>';
-  }
-}
-
-function renderTip(tip) {
-  let html =
-    '<article class="card"><h3>' +
-    escapeHTML(tip.title) +
-    '</h3><p class="small muted">Date: ' +
-    escapeHTML(tip.date) +
-    '</p>';
-
-  const c = tip.content || {};
-
-  if (tip.sport === "horse_racing") {
-    html += '<p><strong>Racecourse:</strong> ' +
-      escapeHTML(c.venue) + '</p>';
-
-    (c.races || []).forEach(race => {
-      html += '<div class="card"><h3>' +
-        escapeHTML(race.raceName) + '</h3>';
-
-      html += '<p class="muted">' +
-        escapeHTML(race.raceTime || "") + ' ' +
-        escapeHTML(race.distance || "") +
-        '</p><ol>';
-
-      (race.horses || []).forEach(h => {
-        html += '<li><strong>' +
-          escapeHTML(h.name) + '</strong> — ' +
-          escapeHTML(h.rating) + '<br>' +
-          escapeHTML(h.explanation) + '</li>';
-      });
-
-      html += '</ol>';
-
-      if (race.bestSelection) {
-        html += '<p class="best">Best selection: ' +
-          escapeHTML(race.bestSelection) + '</p>';
-      }
-
-      if (race.reason) {
-        html += '<p>' + escapeHTML(race.reason) + '</p>';
-      }
-
-      html += '</div>';
-    });
-
-  } else {
-    html += '<p><strong>Teams:</strong> ' +
-      (c.teams || []).map(escapeHTML).join(" vs ") +
-      '</p>';
-
-    html += '<p>' + escapeHTML(c.analysis) + '</p><ul>';
-
-    (c.tips || []).forEach(t => {
-      html += '<li><strong>' +
-        escapeHTML(t.category) + ': ' +
-        escapeHTML(t.selection) + '</strong><br>' +
-        escapeHTML(t.explanation) + '</li>';
-    });
-
-    html += '</ul>';
-  }
-
-  return html + '</article>';
-}
-
-function headers() {
-  return {
-    "Content-Type":"application/json",
-    "Authorization":"Bearer " + adminKey
-  };
-}
-
-function login() {
-  adminKey = el("adminKey").value.trim();
-
-  if (!adminKey) {
-    el("adminStatus").textContent =
-      "Please enter your admin API key.";
-    return;
-  }
-
-  el("adminStatus").textContent =
-    "Checking administrator access...";
-
-  loadAdminTips();
-}
-
-function logout() {
-  adminKey = "";
-  el("adminKey").value = "";
-  el("adminTools").classList.add("hidden");
-  el("adminStatus").textContent = "Logged out.";
-}
-
-async function loadAdminTips() {
-  if (!adminKey) return;
-
-  try {
-    const r = await fetch(API + "/api/admin/tips", {
-      headers: headers()
-    });
-
-    const data = await r.json();
-
-    if (!r.ok) {
-      throw new Error(data.error || "Login failed");
-    }
-
-    el("adminTools").classList.remove("hidden");
-
-    el("adminStatus").textContent =
-      "Administrator access confirmed. Total tips: " + data.count;
-
-    const records = data.data || [];
-
-    if (!records.length) {
-      el("adminList").innerHTML =
-        "<p>No submitted tips yet.</p>";
-      return;
-    }
-
-    el("adminList").innerHTML = records.map(t => {
-      const status = escapeHTML(t.status);
-
-      return '<div class="card"><strong>' +
-        escapeHTML(t.title) +
-        '</strong><br><span class="small muted">' +
-        escapeHTML(t.sport) + ' · ' +
-        escapeHTML(t.date) + ' · ' + status +
-        '</span><br>' +
-        '<button onclick="reviewTip(\'' + t.id +
-        '\',\'approved\')">Approve</button>' +
-        '<button class="secondary" onclick="reviewTip(\'' +
-        t.id + '\',\'rejected\')">Reject</button>' +
-        '<button class="secondary" onclick="deleteTip(\'' +
-        t.id + '\')">Delete</button></div>';
-    }).join("");
-
-  } catch (error) {
-    el("adminTools").classList.add("hidden");
-    el("adminStatus").textContent =
-      "Error: " + error.message;
-  }
-}
-
-async function uploadBulk() {
-  if (!adminKey) {
-    el("uploadStatus").textContent =
-      "Please log in first.";
-    return;
-  }
-
-  try {
-    const body = JSON.parse(el("bulkJson").value);
-
-    const r = await fetch(API + "/api/admin/tips/bulk", {
-      method:"POST",
-      headers:headers(),
-      body:JSON.stringify(body)
-    });
-
-    const data = await r.json();
-
-    if (!r.ok) {
-      throw new Error(data.error || "Upload failed");
-    }
-
-    el("uploadStatus").textContent =
-      "Success: " + data.count +
-      " tips uploaded. All are pending approval.";
-
-    el("bulkJson").value = "";
-    loadAdminTips();
-
-  } catch (error) {
-    el("uploadStatus").textContent =
-      "Upload error: " + error.message;
-  }
-}
-
-async function reviewTip(id, decision) {
-  if (!confirm("Are you sure you want to " +
-      decision + " this tip?")) return;
-
-  try {
-    const r = await fetch(API + "/api/admin/tips/review", {
-      method:"POST",
-      headers:headers(),
-      body:JSON.stringify({id, decision})
-    });
-
-    const data = await r.json();
-
-    if (!r.ok) {
-      throw new Error(data.error || "Review failed");
-    }
-
-    el("adminStatus").textContent = data.message;
-
-    loadAdminTips();
-    getTips("horse_racing");
-    getTips("cricket");
-
-  } catch (error) {
-    el("adminStatus").textContent =
-      "Error: " + error.message;
-  }
-}
-
-async function deleteTip(id) {
-  if (!confirm("Permanently delete this individual tip?")) return;
-
-  try {
-    const r = await fetch(
-      API + "/api/admin/tips/" + encodeURIComponent(id),
-      {
-        method:"DELETE",
-        headers:headers()
-      }
-    );
-
-    const data = await r.json();
-
-    if (!r.ok) {
-      throw new Error(data.error || "Delete failed");
-    }
-
-    el("adminStatus").textContent = data.message;
-    loadAdminTips();
-
-  } catch (error) {
-    el("adminStatus").textContent =
-      "Error: " + error.message;
-  }
-}
-
-getTips("horse_racing");
-getTips("cricket");
-</script>
 
 </body>
 </html>
