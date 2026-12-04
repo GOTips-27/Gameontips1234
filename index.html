@@ -4,58 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>GameOnTips1234 | Indian Horse Racing</title>
-<meta name="description" content="Indian horse racing analysis and meeting PDF reports from GameOnTips1234.">
+<meta name="theme-color" content="#0a1220">
+
+<title>GameOnTips1234 | Indian Horse Racing Analysis</title>
+
+<meta name="description" content="GameOnTips1234 provides Indian horse racing analysis, race form insights, trackwork and professional meeting PDF reports.">
 
 <style>
 :root {
-  --bg:#101827;
-  --panel:#192438;
+  --bg:#0b1422;
+  --panel:#162337;
   --gold:#e9bd58;
   --white:#f5f6f8;
   --muted:#b8c2d1;
-  --line:#344158;
+  --line:#304057;
+  --green:#70d6a0;
 }
 
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
 
 body {
   margin:0;
   background:var(--bg);
   color:var(--white);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   line-height:1.6;
-}
-
-header {
-  background:#0a1220;
-  border-bottom:2px solid var(--gold);
-  padding:17px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-.brand {
-  font-size:22px;
-  font-weight:bold;
-  color:var(--gold);
-}
-
-nav {
-  display:flex;
-  gap:17px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  color:white;
-  font-size:14px;
-  text-decoration:none;
 }
 
 a {
@@ -63,127 +43,371 @@ a {
   text-decoration:none;
 }
 
-a:hover { text-decoration:underline; }
+button,select {
+  font:inherit;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#080f1b;
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.brand {
+  color:var(--gold);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+nav {
+  display:flex;
+  gap:20px;
+}
+
+nav a {
+  color:var(--white);
+  font-size:14px;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.menu-button {
+  display:none;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:5px 12px;
+  font-size:23px;
+  cursor:pointer;
+}
 
 .hero {
+  background:linear-gradient(145deg,#20334e,#0b1422);
   text-align:center;
-  padding:45px 18px 55px;
-  background:linear-gradient(135deg,#1c304b,#101827);
+  padding:25px 18px 32px;
+  border-bottom:1px solid var(--line);
 }
 
 .hero-banner {
   display:block;
   width:100%;
-  max-width:750px;
+  max-width:850px;
   height:auto;
-  margin:0 auto 25px;
+  margin:0 auto 22px;
   border-radius:12px;
   border:1px solid var(--line);
 }
 
-.hero h1 {
-  font-size:clamp(29px,6vw,46px);
+.eyebrow {
   color:var(--gold);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  color:var(--gold);
+  font-size:clamp(27px,5vw,44px);
+  line-height:1.2;
   margin:12px 0;
 }
 
 .hero p {
-  max-width:720px;
-  margin:12px auto;
   color:var(--muted);
-}
-
-.tag {
-  display:inline-block;
-  border:1px solid var(--gold);
-  padding:6px 13px;
-  border-radius:25px;
-  color:var(--gold);
-  font-size:12px;
-}
-
-main {
-  max-width:1050px;
-  margin:auto;
-  padding:25px 17px;
-}
-
-section {
-  margin:30px 0;
-  padding:24px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-}
-
-h2 {
-  color:var(--gold);
-  margin-top:0;
-}
-
-h3 { color:#f5d98d; }
-
-.muted { color:var(--muted); }
-
-.card {
-  padding:17px;
-  margin:14px 0;
-  background:#111c2d;
-  border:1px solid var(--line);
-  border-radius:10px;
+  max-width:650px;
+  margin:10px auto 20px;
+  font-size:15px;
 }
 
 .button {
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   background:var(--gold);
-  color:#151515;
-  border-radius:7px;
-  padding:10px 15px;
+  color:#101827;
+  padding:12px 18px;
+  border-radius:8px;
   font-weight:bold;
-  margin:5px 5px 5px 0;
+  font-size:14px;
+  margin:4px 3px;
+  transition:.2s;
+}
+
+.button:hover {
+  background:#f5d98d;
 }
 
 .button.secondary {
-  background:#35445d;
+  background:#263750;
   color:white;
+  border:1px solid var(--line);
 }
 
-.empty {
-  padding:15px;
-  border:1px dashed #53627a;
-  border-radius:9px;
+.button.secondary:hover {
+  background:#354a65;
+}
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:10px 18px 30px;
+}
+
+section {
+  margin:25px 0;
+}
+
+.section-heading {
+  margin-bottom:15px;
+}
+
+h2 {
+  font-size:24px;
+  color:var(--gold);
+  margin:4px 0 8px;
+  line-height:1.3;
+}
+
+h3 {
+  color:var(--white);
+  font-size:19px;
+  margin:0 0 7px;
+}
+
+.muted {
   color:var(--muted);
+  font-size:14px;
+}
+
+.meeting-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+
+.card {
+  background:linear-gradient(145deg,#192a40,#111c2d);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+}
+
+.card.featured {
+  border-color:#a98a43;
+}
+
+.card p {
+  margin:8px 0 14px;
+}
+
+.card .button {
+  width:100%;
+  margin:8px 0 0;
+}
+
+.card-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.status {
+  display:inline-block;
+  border-radius:5px;
+  padding:4px 9px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.6px;
+}
+
+.status.available {
+  background:#163b30;
+  color:var(--green);
+}
+
+.status.soon {
+  background:#3b321e;
+  color:var(--gold);
+}
+
+.status.archive {
+  background:#27354a;
+  color:#c3cddd;
 }
 
 .meeting-date {
-  font-size:13px;
   color:var(--muted);
+  font-size:13px;
 }
 
-footer {
-  text-align:center;
-  padding:30px 15px;
-  background:#080f1b;
+.info-panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+}
+
+.empty {
   color:var(--muted);
-  font-size:13px;
+  background:#111c2d;
+  border:1px dashed var(--line);
+  border-radius:10px;
+  padding:20px;
+  font-size:14px;
+}
+
+select {
+  width:100%;
+  max-width:300px;
+  background:#162337;
+  color:var(--white);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:15px;
 }
 
 .social {
   display:flex;
-  justify-content:center;
-  gap:10px;
   flex-wrap:wrap;
+  gap:8px;
+}
+
+.instagram {
+  background:#a52b75;
+  color:white;
+}
+
+.whatsapp {
+  background:#18794e;
+  color:white;
+}
+
+.instagram:hover {
+  background:#bd3b89;
+}
+
+.whatsapp:hover {
+  background:#229661;
 }
 
 .notice {
+  font-size:12px;
+  color:var(--muted);
+}
+
+footer {
+  background:#080f1b;
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:30px 18px;
   font-size:13px;
   color:var(--muted);
 }
 
-@media(max-width:600px) {
-  header { justify-content:center; }
-  nav { justify-content:center; }
-  section { padding:18px; }
+footer strong {
+  color:var(--gold);
+  font-size:18px;
+}
+
+footer p {
+  margin:10px 0;
+}
+
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:18px 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+@media(max-width:700px) {
+  .menu-button {
+    display:block;
+  }
+
+  nav {
+    display:none;
+    width:100%;
+    flex-direction:column;
+    gap:0;
+  }
+
+  nav.open {
+    display:flex;
+  }
+
+  nav a {
+    padding:12px 4px;
+    border-top:1px solid var(--line);
+  }
+
+  .hero {
+    padding:18px 14px 25px;
+  }
+
+  .hero-banner {
+    margin-bottom:18px;
+  }
+
+  .hero h1 {
+    font-size:29px;
+  }
+
+  main {
+    padding:5px 14px 25px;
+  }
+
+  .meeting-grid {
+    grid-template-columns:1fr;
+  }
+
+  .card {
+    padding:17px;
+  }
+
+  h2 {
+    font-size:22px;
+  }
+
+  .brand {
+    font-size:18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
 }
 </style>
 </head>
@@ -191,166 +415,175 @@ footer {
 <body>
 
 <header>
-  <div class="brand">♞ GAMEONTIPS1234</div>
+  <div class="header-inner">
 
-  <nav>
-    <a href="#upcoming">Upcoming Races</a>
-    <a href="#latest">Latest PDF</a>
-    <a href="#records">Past Records</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <a class="brand" href="#home">
+      ♞ GAMEONTIPS1234
+    </a>
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      aria-label="Toggle navigation"
+      aria-controls="navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="navigation">
+      <a href="#latest">Latest PDF</a>
+      <a href="#today">Today's Races</a>
+      <a href="#upcoming">Upcoming</a>
+      <a href="#records">Past Records</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
 </header>
 
-<div class="hero">
+<div class="hero" id="home">
 
   <img
     class="hero-banner"
     src="3C013A98-8C76-49D6-8650-C0273CFD825B.png"
-    alt="GameOnTips1234 Indian Horse Racing Banner"
-  >
+    alt="GameOnTips1234 Indian Horse Racing"
+    fetchpriority="high">
 
-  <div class="tag">INDIAN HORSE RACING ANALYSIS</div>
+  <div class="eyebrow">
+    Indian Horse Racing Analysis
+  </div>
 
-  <h1>GameOnTips1234</h1>
+  <h1>Study the Form.<br>Understand the Race.</h1>
 
   <p>
-    Indian horse racing meeting analysis, race selections
-    and PDF reports. Upcoming meetings and completed
-    race records are kept separately.
+    Professional race analysis, trackwork insights
+    and colour-coded meeting reports.
+    Free to view and download.
   </p>
 
-  <a class="button" href="#latest">View Latest PDF</a>
-  <a class="button secondary" href="#upcoming">Upcoming Meetings</a>
+  <a class="button" href="#latest">
+    View Latest Analysis
+  </a>
+
+  <a class="button secondary" href="#upcoming">
+    Upcoming Meetings
+  </a>
 
 </div>
 
 <main>
 
-<section id="upcoming">
+<section id="latest">
 
-  <div class="tag">UPCOMING MEETINGS</div>
+  <div class="section-heading">
+    <div class="eyebrow">Latest Publication</div>
+    <h2>Latest Analysis PDF</h2>
+  </div>
 
-  <h2>Upcoming Races</h2>
-
-  <p class="muted">
-    View the upcoming meeting and its available analysis PDF.
-  </p>
-
-  <div class="card">
-
-    <h3>Bangalore Race Meeting</h3>
-
-    <p class="meeting-date">Friday, 4 December 2026</p>
-
-    <p>
-      Top Three Colour-Coded Selections —
-      Professional Race Analysis.
-    </p>
-
-    <a class="button"
-       href="GameOnTips1234_Bangalore_Top_Three_04_Dec_2026%202.pdf"
-       target="_blank" rel="noopener">
-       View / Download Bangalore PDF
-    </a>
-
+  <div id="latestReports" class="meeting-grid">
+    <p class="muted">Loading reports...</p>
   </div>
 
 </section>
 
-<section id="latest">
+<section id="today">
 
-  <div class="tag">LATEST PUBLICATION</div>
-
-  <h2>Latest Race Meeting PDF</h2>
-
-  <p class="muted">
-    Find our newest meeting analysis here.
-  </p>
-
-  <div class="card">
-
-    <h3>Bangalore Race Meeting</h3>
-
-    <p class="meeting-date">4 December 2026</p>
-
-    <p>Top Three Colour-Coded Race Analysis</p>
-
-    <a class="button"
-       href="GameOnTips1234_Bangalore_Top_Three_04_Dec_2026%202.pdf"
-       target="_blank" rel="noopener">
-       View / Download Latest PDF
-    </a>
-
+  <div class="section-heading">
+    <div class="eyebrow">Race Day</div>
+    <h2>Today's Race Meetings</h2>
+    <p class="muted" id="indiaDate"></p>
   </div>
+
+  <div id="todayMeetings" class="meeting-grid"></div>
+
+</section>
+
+<section id="upcoming">
+
+  <div class="section-heading">
+    <div class="eyebrow">Race Calendar</div>
+    <h2>Upcoming Meetings</h2>
+    <p class="muted">
+      Reports are planned for release at
+      12:00 midnight Indian time on race days.
+    </p>
+  </div>
+
+  <div id="upcomingMeetings" class="meeting-grid"></div>
 
 </section>
 
 <section id="records">
 
-  <div class="tag">COMPLETED MEETINGS</div>
-
-  <h2>Past Race Records</h2>
-
-  <p class="muted">
-    All completed meeting reports will remain here,
-    organised by Indian racecourse and meeting date.
-  </p>
-
-  <h3>Mysore</h3>
-
-  <div class="card">
-
-    <h3>Mysore Race Meeting</h3>
-
-    <p class="meeting-date">2 December 2026</p>
-
-    <p>Top Three Branded Race Analysis</p>
-
-    <a class="button"
-       href="GameOnTips1234_Mysore_Top_Three_Branded_02_Dec_2026.pdf"
-       target="_blank" rel="noopener">
-       View / Download PDF
-    </a>
-
+  <div class="section-heading">
+    <div class="eyebrow">Report Archive</div>
+    <h2>Past Race Records</h2>
+    <p class="muted">
+      Browse previous meeting analysis PDFs
+      by racecourse.
+    </p>
   </div>
 
-  <h3>Bangalore</h3>
+  <label for="courseFilter" class="muted">
+    Select racecourse
+  </label>
 
-  <div class="empty">
-    The Bangalore report will be moved into completed records
-    after the meeting.
-  </div>
+  <br>
 
-  <h3>Hyderabad</h3>
-  <div class="empty">No Hyderabad PDF records added yet.</div>
+  <select id="courseFilter">
+    <option value="all">All Racecourses</option>
+    <option value="Bangalore">Bangalore</option>
+    <option value="Mysore">Mysore</option>
+    <option value="Kolkata">Kolkata</option>
+    <option value="Hyderabad">Hyderabad</option>
+    <option value="Mumbai">Mumbai</option>
+    <option value="Chennai">Chennai</option>
+    <option value="Delhi">Delhi</option>
+    <option value="Pune">Pune</option>
+  </select>
 
-  <h3>Mumbai</h3>
-  <div class="empty">No Mumbai PDF records added yet.</div>
-
-  <h3>Kolkata</h3>
-  <div class="empty">No Kolkata PDF records added yet.</div>
+  <div id="pastMeetings" class="meeting-grid"></div>
 
 </section>
 
-<section id="about">
+<section id="about" class="info-panel">
+
+  <div class="eyebrow">Our Platform</div>
 
   <h2>About GameOnTips1234</h2>
 
-  <p>
-    GameOnTips1234 publishes English-language analysis
-    of Indian horse racing meetings. Each meeting report
-    is provided as a PDF for easy viewing and reference.
-    Content is informational only. No result is guaranteed.
+  <p class="muted">
+    GameOnTips1234 is an independent platform
+    providing English-language Indian horse
+    racing analysis.
+  </p>
+
+  <p class="muted">
+    Our meeting reports focus on race form,
+    trackwork, jockey bookings, ratings,
+    distance suitability and other relevant
+    racing information.
+  </p>
+
+  <p class="muted">
+    All published reports are available
+    in PDF format for easy reference.
   </p>
 
 </section>
 
-<section id="contact">
+<section id="contact" class="info-panel">
+
+  <div class="eyebrow">Our Community</div>
 
   <h2>Contact & Follow Us</h2>
 
+  <p class="muted">
+    Follow GameOnTips1234 for upcoming
+    meeting announcements and report updates.
+  </p>
+
   <p>
-    Email:
     <a href="mailto:Gameontips1234@gmail.com">
       Gameontips1234@gmail.com
     </a>
@@ -358,60 +591,386 @@ footer {
 
   <div class="social">
 
-    <a class="button"
+    <a class="button instagram"
        href="https://www.instagram.com/gameontips1234/"
-       target="_blank" rel="noopener">
-      Instagram
+       target="_blank"
+       rel="noopener noreferrer">
+       Instagram
     </a>
 
-    <a class="button secondary"
+    <a class="button whatsapp"
        href="https://chat.whatsapp.com/JtofKF0f36K4WVyRdUVFlr?s=sw&amp;p=a&amp;iam=2"
-       target="_blank" rel="noopener">
-      Join WhatsApp Group
+       target="_blank"
+       rel="noopener noreferrer">
+       WhatsApp Group
     </a>
 
   </div>
 
 </section>
 
-<section id="terms">
+<section id="terms" class="info-panel">
 
   <h2>Important Information</h2>
 
   <p class="notice">
-    All content is provided for general information and
-    analysis only. No result is guaranteed. GameOnTips1234
-    does not accept bets or operate a betting service.
-    Please follow the laws and age restrictions that apply
-    where you live.
+    All content is provided for general
+    information and racing analysis only.
+    Racing outcomes are uncertain and past
+    performance does not predict future results.
+  </p>
+
+  <p class="notice">
+    GameOnTips1234 does not accept bets,
+    operate a betting service or provide
+    bookmaker links.
+  </p>
+
+  <p class="notice">
+    18+ only. Please follow applicable local
+    laws and age restrictions.
+    Gamble responsibly.
   </p>
 
 </section>
+
+<noscript>
+  <div class="info-panel">
+    <h2>Available PDF Reports</h2>
+
+    <p>
+      <a href="GameOnTips1234_Bangalore_Top_Three_04_Dec_2026%202.pdf">
+        Bangalore – 4 December 2026
+      </a>
+    </p>
+
+    <p>
+      <a href="GameOnTips1234_Mysore_Top_Three_Branded_02_Dec_2026.pdf">
+        Mysore – 2 December 2026
+      </a>
+    </p>
+
+    <p class="notice">
+      Enable JavaScript for the full meeting calendar.
+    </p>
+  </div>
+</noscript>
 
 </main>
 
 <footer>
 
-  <strong>♞ GAMEONTIPS1234</strong><br>
+  <strong>♞ GAMEONTIPS1234</strong>
 
-  Indian Horse Racing Analysis · PDF Reports<br>
+  <p>Indian Horse Racing Analysis · PDF Reports</p>
 
-  <a href="mailto:Gameontips1234@gmail.com">
-    Gameontips1234@gmail.com
-  </a>
+  <div class="footer-links">
+    <a href="#latest">Latest PDF</a>
+    <a href="#upcoming">Upcoming</a>
+    <a href="#records">Archive</a>
+    <a href="#about">About</a>
+    <a href="#terms">Disclaimer</a>
+  </div>
 
-  <br><br>
-
-  <a href="#upcoming">Upcoming Races</a> ·
-  <a href="#latest">Latest PDF</a> ·
-  <a href="#records">Past Records</a> ·
-  <a href="#contact">Contact</a>
+  <p>
+    <a href="mailto:Gameontips1234@gmail.com">
+      Gameontips1234@gmail.com
+    </a>
+  </p>
 
   <p class="notice">
-    Informational analysis only. No guaranteed results.
+    © <span id="year">2026</span> GameOnTips1234.
+    All rights reserved.
+  </p>
+
+  <p class="notice">
+    Independent racing analysis · 18+
   </p>
 
 </footer>
+
+<script>
+
+/* =====================================
+   DAILY RACE MEETING DATA
+   Update this section for new meetings.
+   Leave pdf empty until file is uploaded.
+===================================== */
+
+const meetings = [
+
+  {
+    course: "Mysore",
+    date: "2026-12-02",
+    pdf: "GameOnTips1234_Mysore_Top_Three_Branded_02_Dec_2026.pdf"
+  },
+
+  {
+    course: "Bangalore",
+    date: "2026-12-04",
+    pdf: "GameOnTips1234_Bangalore_Top_Three_04_Dec_2026%202.pdf"
+  },
+
+  {
+    course: "Kolkata",
+    date: "2026-12-05",
+    pdf: ""
+  },
+
+  {
+    course: "Hyderabad",
+    date: "2026-12-06",
+    pdf: ""
+  },
+
+  {
+    course: "Mumbai",
+    date: "2026-12-06",
+    pdf: ""
+  }
+
+];
+
+/* =====================================
+   AUTOMATIC WEBSITE DISPLAY
+===================================== */
+
+function getIndiaDate() {
+
+  const parts = new Intl.DateTimeFormat(
+    "en-GB",
+    {
+      timeZone:"Asia/Kolkata",
+      year:"numeric",
+      month:"2-digit",
+      day:"2-digit"
+    }
+  ).formatToParts(new Date());
+
+  const get = type =>
+    parts.find(p => p.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function formatDate(date) {
+
+  return new Intl.DateTimeFormat(
+    "en-GB",
+    {
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric",
+      timeZone:"UTC"
+    }
+  ).format(new Date(date + "T00:00:00Z"));
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(
+    /[&<>"']/g,
+    char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]
+  );
+}
+
+function meetingCard(meeting, type, today) {
+
+  const available =
+    Boolean(meeting.pdf) &&
+    meeting.date <= today;
+
+  let status = "COMING SOON";
+  let statusClass = "soon";
+
+  if (available) {
+    status = "PDF AVAILABLE";
+    statusClass = "available";
+  }
+
+  if (type === "archive") {
+    status = "ARCHIVED REPORT";
+    statusClass = "archive";
+  }
+
+  const action = available
+    ? `<a class="button"
+          href="${escapeHTML(meeting.pdf)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          View / Download PDF
+       </a>`
+    : `<p class="muted">
+         Analysis PDF awaiting publication.
+       </p>`;
+
+  return `
+    <article class="card ${type === "latest" ? "featured" : ""}">
+
+      <div class="card-top">
+
+        <span class="eyebrow">Race Meeting</span>
+
+        <span class="status ${statusClass}">
+          ${status}
+        </span>
+
+      </div>
+
+      <h3>${escapeHTML(meeting.course)} Races</h3>
+
+      <div class="meeting-date">
+        ${formatDate(meeting.date)}
+      </div>
+
+      <p class="muted">
+        Professional meeting analysis
+        and colour-coded race selections.
+      </p>
+
+      ${action}
+
+    </article>
+  `;
+}
+
+function renderList(id, list, type, today, emptyText) {
+
+  const element = document.getElementById(id);
+
+  element.innerHTML = list.length
+    ? list.map(m =>
+        meetingCard(m, type, today)
+      ).join("")
+    : `<div class="empty">
+         ${escapeHTML(emptyText)}
+       </div>`;
+}
+
+function renderWebsite() {
+
+  const today = getIndiaDate();
+
+  document.getElementById("indiaDate").textContent =
+    formatDate(today) + " · Indian Standard Time";
+
+  document.getElementById("year").textContent =
+    today.slice(0,4);
+
+  const published = meetings
+    .filter(m => m.pdf && m.date <= today)
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  const latest = published.length
+    ? published.filter(m =>
+        m.date === published[0].date
+      )
+    : [];
+
+  const todayList = meetings
+    .filter(m => m.date === today);
+
+  const upcoming = meetings
+    .filter(m => m.date > today)
+    .sort((a,b) => a.date.localeCompare(b.date));
+
+  const selectedCourse =
+    document.getElementById("courseFilter").value;
+
+  const past = published.filter(m =>
+    m.date < today &&
+    (
+      selectedCourse === "all" ||
+      m.course === selectedCourse
+    )
+  );
+
+  renderList(
+    "latestReports",
+    latest,
+    "latest",
+    today,
+    "No analysis reports published yet."
+  );
+
+  renderList(
+    "todayMeetings",
+    todayList,
+    "today",
+    today,
+    "No race meetings currently listed for today."
+  );
+
+  renderList(
+    "upcomingMeetings",
+    upcoming,
+    "upcoming",
+    today,
+    "New race meetings will be announced soon."
+  );
+
+  renderList(
+    "pastMeetings",
+    past,
+    "archive",
+    today,
+    "No previous reports available for this racecourse."
+  );
+
+}
+
+document.getElementById("courseFilter")
+  .addEventListener("change",renderWebsite);
+
+const menuButton =
+  document.getElementById("menuButton");
+
+const navigation =
+  document.getElementById("navigation");
+
+menuButton.addEventListener("click",function(){
+
+  const isOpen =
+    navigation.classList.toggle("open");
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
+  menuButton.textContent = isOpen ? "✕" : "☰";
+
+});
+
+navigation.querySelectorAll("a")
+  .forEach(link => {
+
+    link.addEventListener("click",function(){
+
+      navigation.classList.remove("open");
+
+      menuButton.setAttribute(
+        "aria-expanded","false"
+      );
+
+      menuButton.textContent = "☰";
+
+    });
+
+  });
+
+renderWebsite();
+
+setInterval(renderWebsite,30000);
+
+</script>
 
 </body>
 </html>
