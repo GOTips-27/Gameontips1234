@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,11 +11,9 @@
 <meta name="description" content="Indian horse racing analysis, race form insights, trackwork and professional meeting PDF reports.">
 
 <link rel="icon" type="image/png" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
-
 <link rel="apple-touch-icon" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
 
 <style>
-
 :root {
   --bg:#0b1422;
   --panel:#162337;
@@ -414,7 +413,6 @@ select:focus-visible {
     padding:12px 4px;
     border-top:1px solid var(--line);
   }
-
 }
 
 @media(max-width:700px) {
@@ -464,7 +462,6 @@ select:focus-visible {
   .social {
     grid-template-columns:1fr;
   }
-
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -472,18 +469,15 @@ select:focus-visible {
     scroll-behavior:auto;
   }
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
   <div class="header-inner">
 
     <a class="brand" href="#home">
-
       <img
         class="brand-logo"
         src="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png"
@@ -492,7 +486,6 @@ select:focus-visible {
         height="54">
 
       <span>GAMEONTIPS1234</span>
-
     </a>
 
     <button
@@ -515,7 +508,6 @@ select:focus-visible {
     </nav>
 
   </div>
-
 </header>
 
 <div class="hero" id="home">
@@ -592,8 +584,9 @@ select:focus-visible {
     <h2>Upcoming Meetings</h2>
 
     <p class="muted">
-      Reports are planned for release at
-      12:00 midnight Indian time on race days.
+      Race analysis PDFs are scheduled for
+      publication at 11:00 AM Indian Standard
+      Time (IST) on every race day.
     </p>
 
   </div>
@@ -624,7 +617,6 @@ select:focus-visible {
   <br>
 
   <select id="courseFilter">
-
     <option value="all">All Racecourses</option>
     <option value="Bangalore">Bangalore</option>
     <option value="Mysore">Mysore</option>
@@ -634,7 +626,6 @@ select:focus-visible {
     <option value="Chennai">Chennai</option>
     <option value="Delhi">Delhi</option>
     <option value="Pune">Pune</option>
-
   </select>
 
   <div id="pastMeetings" class="meeting-grid"></div>
@@ -671,7 +662,7 @@ select:focus-visible {
 
   <div class="eyebrow">Our Community</div>
 
-  <h2>Contact & Follow Us</h2>
+  <h2>Contact &amp; Follow Us</h2>
 
   <p class="muted">
     Join our official community for upcoming
@@ -764,7 +755,8 @@ select:focus-visible {
     </p>
 
     <p class="notice">
-      Enable JavaScript for the full meeting calendar.
+      Enable JavaScript for the latest reports
+      and automatic publication schedule.
     </p>
 
   </div>
@@ -790,13 +782,11 @@ select:focus-visible {
   </p>
 
   <div class="footer-links">
-
     <a href="#latest">Latest PDF</a>
     <a href="#upcoming">Upcoming</a>
     <a href="#records">Archive</a>
     <a href="#about">About</a>
     <a href="#terms">Disclaimer</a>
-
   </div>
 
   <div class="footer-links">
@@ -840,6 +830,11 @@ select:focus-visible {
 
 <script>
 
+/* AUTOMATIC PUBLICATION SETTINGS */
+
+const PUBLICATION_TIME = "11:00:00";
+const PUBLICATION_LABEL = "11:00 AM IST";
+
 /* DAILY RACE MEETING DATA */
 
 const meetings = [
@@ -859,7 +854,7 @@ const meetings = [
   {
     course:"Kolkata",
     date:"2026-12-05",
-    pdf:""
+    pdf:"Kolkata%20latest%20pdf.pdf"
   },
 
   {
@@ -876,9 +871,9 @@ const meetings = [
 
 ];
 
-/* AUTOMATIC WEBSITE DISPLAY */
+/* INDIAN STANDARD TIME */
 
-function getIndiaDate() {
+function getIndiaDate(now = new Date()) {
 
   const parts = new Intl.DateTimeFormat(
     "en-GB",
@@ -888,12 +883,29 @@ function getIndiaDate() {
       month:"2-digit",
       day:"2-digit"
     }
-  ).formatToParts(new Date());
+  ).formatToParts(now);
 
   const get = type =>
     parts.find(p => p.type === type).value;
 
   return `${get("year")}-${get("month")}-${get("day")}`;
+
+}
+
+/* AUTOMATIC PDF PUBLICATION AT 11 AM IST */
+
+function isPublished(meeting,now = new Date()) {
+
+  if (!meeting.pdf) {
+    return false;
+  }
+
+  const releaseTime = new Date(
+    meeting.date + "T" +
+    PUBLICATION_TIME + "+05:30"
+  );
+
+  return now.getTime() >= releaseTime.getTime();
 
 }
 
@@ -927,11 +939,9 @@ function escapeHTML(value) {
 
 }
 
-function meetingCard(meeting,type,today) {
+function meetingCard(meeting,type,now) {
 
-  const available =
-    Boolean(meeting.pdf) &&
-    meeting.date <= today;
+  const available = isPublished(meeting,now);
 
   let status = "COMING SOON";
   let statusClass = "soon";
@@ -941,20 +951,24 @@ function meetingCard(meeting,type,today) {
     statusClass = "available";
   }
 
-  if (type === "archive") {
+  if (type === "archive" && available) {
     status = "ARCHIVED REPORT";
     statusClass = "archive";
   }
 
   const action = available
+
     ? `<a class="button"
           href="${escapeHTML(meeting.pdf)}"
           target="_blank"
           rel="noopener noreferrer">
           View / Download PDF
        </a>`
+
     : `<p class="muted">
-         Analysis PDF awaiting publication.
+         ${meeting.pdf
+           ? "Scheduled release: " + PUBLICATION_LABEL
+           : "Analysis PDF awaiting publication."}
        </p>`;
 
   return `
@@ -990,23 +1004,29 @@ function meetingCard(meeting,type,today) {
 
 }
 
-function renderList(id,list,type,today,emptyText) {
+function renderList(id,list,type,now,emptyText) {
 
   const element = document.getElementById(id);
 
-  element.innerHTML = list.length
+  const content = list.length
     ? list.map(m =>
-        meetingCard(m,type,today)
+        meetingCard(m,type,now)
       ).join("")
     : `<div class="empty">
          ${escapeHTML(emptyText)}
        </div>`;
 
+  if (element.innerHTML !== content) {
+    element.innerHTML = content;
+  }
+
 }
 
 function renderWebsite() {
 
-  const today = getIndiaDate();
+  const now = new Date();
+
+  const today = getIndiaDate(now);
 
   document.getElementById("indiaDate").textContent =
     formatDate(today) + " · Indian Standard Time";
@@ -1015,7 +1035,7 @@ function renderWebsite() {
     today.slice(0,4);
 
   const published = meetings
-    .filter(m => m.pdf && m.date <= today)
+    .filter(m => isPublished(m,now))
     .sort((a,b) => b.date.localeCompare(a.date));
 
   const latest = published.length
@@ -1046,7 +1066,7 @@ function renderWebsite() {
     "latestReports",
     latest,
     "latest",
-    today,
+    now,
     "No analysis reports published yet."
   );
 
@@ -1054,7 +1074,7 @@ function renderWebsite() {
     "todayMeetings",
     todayList,
     "today",
-    today,
+    now,
     "No race meetings currently listed for today."
   );
 
@@ -1062,7 +1082,7 @@ function renderWebsite() {
     "upcomingMeetings",
     upcoming,
     "upcoming",
-    today,
+    now,
     "New race meetings will be announced soon."
   );
 
@@ -1070,14 +1090,18 @@ function renderWebsite() {
     "pastMeetings",
     past,
     "archive",
-    today,
+    now,
     "No previous reports available for this racecourse."
   );
 
 }
 
+/* ARCHIVE FILTER */
+
 document.getElementById("courseFilter")
   .addEventListener("change",renderWebsite);
+
+/* MOBILE NAVIGATION */
 
 const menuButton =
   document.getElementById("menuButton");
@@ -1117,9 +1141,19 @@ navigation.querySelectorAll("a")
 
   });
 
+/* AUTOMATIC REFRESH */
+
 renderWebsite();
 
-setInterval(renderWebsite,30000);
+setInterval(renderWebsite,1000);
+
+document.addEventListener("visibilitychange",function(){
+  if (!document.hidden) {
+    renderWebsite();
+  }
+});
+
+window.addEventListener("pageshow",renderWebsite);
 
 </script>
 
