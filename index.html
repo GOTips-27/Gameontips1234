@@ -5,9 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1220">
-
 <title>GameOnTips1234 | Indian Horse Racing Analysis</title>
-
 <meta name="description" content="Indian horse racing analysis, race form insights, trackwork and professional meeting PDF reports.">
 
 <link rel="icon" type="image/png" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
@@ -393,7 +391,6 @@ select:focus-visible {
 }
 
 @media(max-width:900px) {
-
   .menu-button {
     display:block;
   }
@@ -416,7 +413,6 @@ select:focus-visible {
 }
 
 @media(max-width:700px) {
-
   .header-inner {
     padding:10px 14px;
   }
@@ -562,13 +558,9 @@ select:focus-visible {
 <section id="today">
 
   <div class="section-heading">
-
     <div class="eyebrow">Race Day</div>
-
     <h2>Today's Race Meetings</h2>
-
     <p class="muted" id="indiaDate"></p>
-
   </div>
 
   <div id="todayMeetings" class="meeting-grid"></div>
@@ -740,7 +732,19 @@ select:focus-visible {
 
   <div class="info-panel">
 
-    <h2>Available PDF Reports</h2>
+    <h2>Previous PDF Reports</h2>
+
+    <p>
+      <a href="GameOnTips1234_Hyderabad_06Dec2026_Revised.pdf">
+        Hyderabad – 6 December 2026
+      </a>
+    </p>
+
+    <p>
+      <a href="GameOnTips1234_Mumbai_06Dec2026_Revised.pdf">
+        Mumbai – 6 December 2026
+      </a>
+    </p>
 
     <p>
       <a href="Kolkata%20latest%20pdf.pdf">
@@ -873,6 +877,13 @@ const meetings = [
     course:"Mumbai",
     date:"2026-12-06",
     pdf:"GameOnTips1234_Mumbai_06Dec2026_Revised.pdf"
+  },
+
+  {
+    course:"Hyderabad",
+    date:"2026-12-07",
+    races:8,
+    pdf:"GameOnTips1234_Hyderabad_07Dec2026_Revised.pdf"
   }
 
 ];
@@ -977,6 +988,19 @@ function meetingCard(meeting,type,now) {
            : "Analysis PDF awaiting publication."}
        </p>`;
 
+  const raceDetails = meeting.races
+
+    ? `<p class="muted">
+         ${escapeHTML(meeting.races)} races ·
+         Top three selections per race ·
+         Best selection with detailed reasoning.
+       </p>`
+
+    : `<p class="muted">
+         Professional meeting analysis
+         and colour-coded race selections.
+       </p>`;
+
   return `
 
     <article class="card ${type === "latest" ? "featured" : ""}">
@@ -997,10 +1021,7 @@ function meetingCard(meeting,type,now) {
         ${formatDate(meeting.date)}
       </div>
 
-      <p class="muted">
-        Professional meeting analysis
-        and colour-coded race selections.
-      </p>
+      ${raceDetails}
 
       ${action}
 
