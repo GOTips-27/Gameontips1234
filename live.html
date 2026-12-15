@@ -1,1 +1,262 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameOnTips1234 Live Test</title><style>*{box-sizing:border-box}body{margin:0;background:#081323;color:white;font:clamp(14px,2.5vw,28px) Arial,sans-serif}main{min-height:100dvh;display:flex;flex-direction:column;padding:2vh 4vw;gap:1vh}header,footer{color:#e9bd58;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e9bd58;padding:1vh 0}h1,h2,p{margin:0}h1{font-size:1.5em}h2{text-align:center;color:#e9bd58}section{display:grid;gap:1vh;flex:1}article{padding:1vh 2vw;border-radius:8px;display:flex;align-items:center;gap:3vw}article b{min-width:25%}button{background:#26384c;color:white;border:1px solid #e9bd58;border-radius:5px;padding:8px;font:inherit}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}footer{border-bottom:0;border-top:2px solid #e9bd58;font-size:.85em}small{color:#ccd5df}#best{text-align:center;color:#e9bd58}html,body{height:100%;overflow:hidden}main{height:100dvh;min-height:0;padding:1.5dvh 3vw;gap:1dvh}section{min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}header,footer{flex-shrink:0}nav button{padding:0.5em 0.8em} @media (orientation:landscape){body{font-size:clamp(10px,3.5dvh,26px)}main{padding:1dvh 4vw;gap:0.6dvh}header,footer{padding:0.4dvh 0}h1{font-size:1.2em}h2{font-size:1.1em}article{padding:0.4dvh 2vw}nav button{padding:0.25em 0.7em}small{font-size:.8em}} </style><main><header><h1>GameOnTips1234</h1><strong>TEST MODE</strong></header><h2>MYSORE • 16 DEC 2026</h2><h2 id="race"></h2><section><article style="background:#17603b"><b>GOOD BET</b><span>Selection pending</span></article><article style="background:#79520b"><b>VALUE BET</b><span>Selection pending</span></article><article style="background:#862e35"><b>DANGER</b><span>Selection pending</span></article></section><p id="best">BEST SELECTION • Awaiting verified report</p><small style="text-align:center" id="status"></small><nav><button id="prev">Previous</button><button id="toggle">Pause auto</button><button id="next">Next race</button><button id="full">Full screen</button></nav><footer><span>SUBSCRIBE • LIKE • SHARE</span><span>gameontips1234.com</span></footer></main><script>let race=1,auto=true,deadline=Date.now()+20000;function show(){document.querySelector('#race').textContent='RACE '+race+' — DEMO';document.querySelector('#status').textContent=auto?'Demo switches in '+Math.max(0,Math.ceil((deadline-Date.now())/1000))+' seconds • Not actual race timings':'Automatic switching paused';}function move(n){race=(race-1+n+3)%3+1;deadline=Date.now()+20000;show()}document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);document.querySelector('#toggle').onclick=e=>{auto=!auto;deadline=Date.now()+20000;e.target.textContent=auto?'Pause auto':'Resume auto';show()};document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){alert('Full screen unavailable in this browser. Try Chrome.')}};document.addEventListener('fullscreenchange',()=>{document.querySelector('#full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});setInterval(()=>{if(auto&&Date.now()>=deadline)move(1);show()},250);show();</script></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameOnTips1234 | Mysore Live Analysis</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#081323;color:white;font:clamp(12px,2.5vw,26px) Arial,sans-serif}
+main{height:100dvh;display:flex;flex-direction:column;padding:1.5dvh 3vw;gap:1dvh}
+header,footer{color:#e9bd58;display:flex;justify-content:space-between;align-items:center;padding:.5dvh 0;flex-shrink:0}
+header{border-bottom:2px solid #e9bd58}
+footer{border-top:2px solid #e9bd58;font-size:.8em}
+h1,h2,p{margin:0}
+h1{font-size:1.2em}
+h2{text-align:center;color:#e9bd58;font-size:1.1em}
+section{display:grid;gap:1dvh;flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
+article{padding:.5dvh 2vw;border-radius:8px;display:flex;align-items:center;gap:2vw}
+article b{width:23%;flex-shrink:0;font-size:.85em}
+article strong{display:block;font-size:1.1em}
+article small{display:block;font-size:.78em;color:#f0f0f0;margin-top:3px}
+button{background:#26384c;color:white;border:1px solid #e9bd58;border-radius:5px;padding:.25em .7em;font:inherit}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#best,#standout{text-align:center;color:#e9bd58;font-weight:bold}
+#status,#notice{text-align:center;color:#ccd5df;font-size:.72em}
+#standout{font-size:.8em}
+@media(orientation:landscape){
+body{font-size:clamp(10px,3.2dvh,25px)}
+main{padding:1dvh 4vw;gap:.6dvh}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>GameOnTips1234</h1>
+<strong>RACE ANALYSIS</strong>
+</header>
+
+<h2>MYSORE • 16 DEC 2026</h2>
+<h2 id="race"></h2>
+
+<section>
+<article style="background:#17603b">
+<b>GOOD BET</b>
+<div><strong id="h0"></strong><small id="d0"></small></div>
+</article>
+
+<article style="background:#79520b">
+<b>VALUE BET</b>
+<div><strong id="h1"></strong><small id="d1"></small></div>
+</article>
+
+<article style="background:#862e35">
+<b>DANGER</b>
+<div><strong id="h2"></strong><small id="d2"></small></div>
+</article>
+</section>
+
+<p id="best"></p>
+<p id="standout"></p>
+<p id="status"></p>
+
+<nav>
+<button id="prev">Previous</button>
+<button id="toggle">Pause auto</button>
+<button id="next">Next race</button>
+<button id="full">Full screen</button>
+</nav>
+
+<p id="notice">18+ | Informational analysis | Subject to late changes</p>
+
+<footer>
+<span>SUBSCRIBE • LIKE • SHARE</span>
+<span>gameontips1234.com</span>
+</footer>
+</main>
+
+<script>
+const races=[
+{
+time:"14:00",
+name:"The Lalbagh Plate - Div II",
+distance:"1400m",
+horses:[
+["8. O MANCHALI","Recent second and favourable draw; longer trip is the test."],
+["5. CITY OF HUSTLE","Consistent placed form; wide draw is a concern."],
+["2. MIGHTY HERO","Finishing ability may suit 1400m."]
+]
+},
+{
+time:"14:30",
+name:"The Nagarjunasagar Plate",
+distance:"1600m",
+horses:[
+["8. BREAK AWAY","Strong recent second over 1400m; mile is plausible."],
+["9. KING CARLOS","Useful trackwork and previous mile experience."],
+["11. GENTLEMAN'S WORD","Inside draw and apprentice allowance."]
+]
+},
+{
+time:"15:00",
+name:"The Lalbagh Plate - Div I",
+distance:"1400m",
+horses:[
+["2. SANDS OF DUBAI","Proven 1400m winner with encouraging preparation."],
+["1. SHEER ELEGANCE","Consistent placed form and useful weight allowance."],
+["7. LIME LIGHT","Recent third and attractive effective weight."]
+]
+},
+{
+time:"15:30",
+name:"The Abide Plate - Div II",
+distance:"1200m",
+horses:[
+["5. SURYAKRISHI","Recent closing second and apprentice allowance."],
+["3. WINDBORNE","Proven sprint form and encouraging exercise."],
+["9. HABIBTI","Recent close second; stronger class is the test."]
+]
+},
+{
+time:"16:00",
+name:"The D.V. Vishwanath Memorial Trophy",
+distance:"1200m",
+horses:[
+["1. CROWN DRIVE","Strong Bangalore placing and sharp 1000m work in 1:03."],
+["4. TOM CRUISER","Proven sprint specialist with sustained preparation."],
+["5. GOLD RIDE","Recent winner with a useful weight advantage."]
+]
+},
+{
+time:"16:30",
+name:"The Chitradurga Plate",
+distance:"1600m",
+horses:[
+["3. SANDAL KING","Recent mile placing, inside draw and useful claim."],
+["6. KALLANIA","Proven mile winner with favourable draw."],
+["2. NATURAL SPEED","Stamina and previous mile placings."]
+]
+},
+{
+time:"17:00",
+name:"The Abide Plate - Div I",
+distance:"1200m",
+horses:[
+["2. SILENT ACHIEVER","Recent decisive winner over the same distance."],
+["3. FALCON FURY","Consistent sprint form and useful inside draw."],
+["10. ENRICA","Encouraging trackwork and favourable weight."]
+]
+}
+];
+
+const $=id=>document.getElementById(id);
+const release=Date.parse("2026-12-16T11:00:00+05:30");
+const times=races.map(r=>Date.parse("2026-12-16T"+r.time+":00+05:30"));
+const buffer=5*60*1000;
+
+let race=0;
+let auto=true;
+
+function scheduledRace(){
+let i=0;
+while(i<races.length-1 && Date.now()>=times[i]+buffer)i++;
+return i;
+}
+
+function formatTime(t){
+return new Intl.DateTimeFormat("en-IN",{
+timeZone:"Asia/Kolkata",
+hour:"numeric",
+minute:"2-digit",
+hour12:true
+}).format(t).toUpperCase();
+}
+
+function countdown(ms){
+let s=Math.max(0,Math.ceil(ms/1000));
+let h=Math.floor(s/3600);
+let m=Math.floor(s%3600/60);
+let sec=s%60;
+return (h?h+"h ":"")+m+"m "+sec+"s";
+}
+
+function show(){
+if(auto)race=scheduledRace();
+
+const r=races[race];
+const now=Date.now();
+const released=now>=release;
+
+$("race").textContent="RACE "+(race+1)+" OF 7 • "+r.name+" • "+r.distance;
+
+r.horses.forEach((h,i)=>{
+$("h"+i).textContent=released?h[0]:"Selection pending";
+$("d"+i).textContent=released?h[1]:"Analysis available from 11:00 AM IST";
+});
+
+$("best").textContent=released?
+"BEST SELECTION • "+r.horses[0][0]:
+"BEST SELECTION • Coming soon";
+
+$("standout").textContent=released?
+"MEETING STANDOUT • RACE 5 • 1. CROWN DRIVE":"";
+
+let status="Scheduled: "+formatTime(times[race])+" IST";
+
+if(now<times[race]){
+status+=" • Starts in "+countdown(times[race]-now);
+}else if(now<times[race]+buffer){
+status+=" • Scheduled start time reached";
+}else if(race===races.length-1){
+status+=" • Final scheduled race";
+}else{
+status+=" • Scheduled time passed";
+}
+
+status+=auto?" • AUTO ON":" • AUTO PAUSED";
+
+$("status").textContent=status;
+$("toggle").textContent=auto?"Pause auto":"Resume auto";
+$("prev").disabled=race===0;
+$("next").disabled=race===races.length-1;
+}
+
+function move(n){
+auto=false;
+race=Math.max(0,Math.min(races.length-1,race+n));
+show();
+}
+
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+
+$("toggle").onclick=()=>{
+auto=!auto;
+show();
+};
+
+$("full").onclick=async()=>{
+try{
+if(document.fullscreenElement){
+await document.exitFullscreen();
+}else{
+await document.documentElement.requestFullscreen();
+}
+}catch(e){
+alert("Full screen unavailable. Try Chrome on Samsung.");
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+$("full").textContent=document.fullscreenElement?
+"Exit full screen":"Full screen";
+});
+
+setInterval(show,1000);
+show();
+</script>
+</body>
+</html>
