@@ -1,43 +1,148 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GameOnTips1234 | Mysore Live Analysis</title>
 <style>
 *{box-sizing:border-box}
-html,body{height:100%;overflow:hidden}
-body{margin:0;background:#081323;color:white;font:clamp(12px,2.5vw,26px) Arial,sans-serif}
-main{height:100dvh;display:flex;flex-direction:column;padding:1.5dvh 3vw;gap:1dvh}
-header,footer{color:#e9bd58;display:flex;justify-content:space-between;align-items:center;padding:.5dvh 0;flex-shrink:0}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#081323;color:white;font-family:Arial,sans-serif}
+[hidden]{display:none!important}
+button{background:#17263d;color:white;border:1px solid #e9bd58;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button:disabled{opacity:.4}
+#home{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.poster{
+position:relative;
+width:min(100vw,calc(88dvh * 1648 / 928));
+aspect-ratio:1648/928;
+container-type:inline-size;
+overflow:hidden;
+}
+.poster img{width:100%;height:100%;display:block}
+.ticker{
+overflow:hidden;
+white-space:nowrap;
+background:linear-gradient(#fff09b,#f4c32b,#ffe77a);
+color:#080808;
+border-top:2px solid #fff2bb;
+border-bottom:2px solid #e9bd58;
+font-weight:900;
+font-style:italic;
+}
+.poster .ticker{
+position:absolute;
+top:14.05%;
+height:6.65%;
+left:0;
+right:0;
+display:flex;
+align-items:center;
+font-size:2.15cqw;
+}
+.track{
+display:flex;
+width:max-content;
+flex-shrink:0;
+animation:scroll 20s linear infinite;
+}
+.track span{padding-right:2em}
+@keyframes scroll{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+.controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+padding:5px;
+flex-wrap:wrap;
+font-size:clamp(10px,2.5dvh,18px)
+}
+#clock{color:#ffda69;font-weight:bold}
+main{
+height:100dvh;
+display:flex;
+flex-direction:column;
+padding:1dvh 3vw;
+gap:.7dvh;
+font-size:clamp(11px,3dvh,25px)
+}
+header,footer{
+color:#e9bd58;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-shrink:0;
+padding:.5dvh 0
+}
 header{border-bottom:2px solid #e9bd58}
-footer{border-top:2px solid #e9bd58;font-size:.8em}
+footer{border-top:2px solid #e9bd58;font-size:.75em}
 h1,h2,p{margin:0}
-h1{font-size:1.2em}
-h2{text-align:center;color:#e9bd58;font-size:1.1em}
-section{display:grid;gap:1dvh;flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
-article{padding:.5dvh 2vw;border-radius:8px;display:flex;align-items:center;gap:2vw}
+h1{font-size:1.15em}
+h2{text-align:center;color:#e9bd58;font-size:1.05em}
+section{
+display:grid;
+gap:1dvh;
+flex:1;
+min-height:0;
+grid-template-rows:repeat(3,minmax(0,1fr))
+}
+article{
+padding:.5dvh 2vw;
+border-radius:8px;
+display:flex;
+align-items:center;
+gap:2vw
+}
 article b{width:23%;flex-shrink:0;font-size:.85em}
 article strong{display:block;font-size:1.1em}
-article small{display:block;font-size:.78em;color:#f0f0f0;margin-top:3px}
-button{background:#26384c;color:white;border:1px solid #e9bd58;border-radius:5px;padding:.25em .7em;font:inherit}
-nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+article small{display:block;font-size:.78em;margin-top:3px}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.8em}
 #best,#standout{text-align:center;color:#e9bd58;font-weight:bold}
-#status,#notice{text-align:center;color:#ccd5df;font-size:.72em}
 #standout{font-size:.8em}
-@media(orientation:landscape){
-body{font-size:clamp(10px,3.2dvh,25px)}
-main{padding:1dvh 4vw;gap:.6dvh}
+#status,#notice{text-align:center;color:#ccd5df;font-size:.72em}
+main .ticker{font-size:.85em;padding:.3em 0}
+#thanks{
+height:100dvh;
+background:radial-gradient(ellipse at center,#233b60,#050c19);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:3dvh;
+text-align:center;
+color:#ffda69
 }
+#thanks h1{font-size:clamp(24px,5vw,65px)}
+#thanks h2{font-size:clamp(18px,3vw,40px)}
+#thanks .ticker{width:100%;padding:10px 0}
 </style>
 </head>
 <body>
-<main>
+
+<div id="home">
+<div class="poster">
+<img src="B04A4CF0-D216-43D0-A41C-2738F1749E0E.png"
+alt="GameOnTips1234 Mysore Races, Wednesday 16 December 2026">
+<div class="ticker"></div>
+</div>
+<div class="controls">
+<span id="clock"></span>
+<button onclick="screen('analysis')">Show races</button>
+<button onclick="fullScreen()">Full screen</button>
+</div>
+</div>
+
+<main id="analysis" hidden>
 <header>
 <h1>GameOnTips1234</h1>
 <strong>RACE ANALYSIS</strong>
 </header>
+
+<div class="ticker"></div>
 
 <h2>MYSORE • 16 DEC 2026</h2>
 <h2 id="race"></h2>
@@ -64,21 +169,70 @@ main{padding:1dvh 4vw;gap:.6dvh}
 <p id="status"></p>
 
 <nav>
+<button onclick="screen('home')">Home</button>
 <button id="prev">Previous</button>
 <button id="toggle">Pause auto</button>
 <button id="next">Next race</button>
-<button id="full">Full screen</button>
+<button onclick="fullScreen()">Full screen</button>
+<button onclick="screen('thanks')">Thank you</button>
 </nav>
 
 <p id="notice">18+ | Informational analysis | Subject to late changes</p>
 
 <footer>
-<span>SUBSCRIBE • LIKE • SHARE</span>
+<span>GameOnTips1234</span>
 <span>gameontips1234.com</span>
 </footer>
 </main>
 
+<div id="thanks" hidden>
+<h2>GameOnTips1234</h2>
+<h1>THANK YOU FOR YOUR SUPPORT!</h1>
+<div class="ticker"></div>
+<h2>FOLLOW • SUPPORT • SHARE</h2>
+<p>YouTube &amp; Instagram: @gameontips1234</p>
+<h2>gameontips1234.com</h2>
+<div class="controls">
+<button onclick="screen('home')">Home</button>
+<button onclick="screen('analysis')">Show races</button>
+</div>
+</div>
+
 <script>
+const $=id=>document.getElementById(id);
+
+const message="🔴 SUBSCRIBE • 👍 LIKE • 💬 COMMENT • 📲 SHARE • ★ WELCOME TO GAMEONTIPS1234 ★";
+
+document.querySelectorAll(".ticker").forEach(el=>{
+const track=document.createElement("div");
+track.className="track";
+for(let i=0;i<2;i++){
+const span=document.createElement("span");
+span.textContent=message;
+track.appendChild(span);
+}
+el.appendChild(track);
+});
+
+function screen(name){
+["home","analysis","thanks"].forEach(id=>{
+$(id).hidden=id!==name;
+});
+show();
+}
+
+async function fullScreen(){
+try{
+if(document.fullscreenElement){
+await document.exitFullscreen();
+}else{
+await document.documentElement.requestFullscreen();
+}
+}catch(e){
+alert("Full screen unavailable. Try Chrome on Samsung.");
+}
+}
+
 const races=[
 {
 time:"14:00",
@@ -152,7 +306,6 @@ horses:[
 }
 ];
 
-const $=id=>document.getElementById(id);
 const release=Date.parse("2026-12-16T11:00:00+05:30");
 const times=races.map(r=>Date.parse("2026-12-16T"+r.time+":00+05:30"));
 const buffer=5*60*1000;
@@ -190,7 +343,19 @@ const r=races[race];
 const now=Date.now();
 const released=now>=release;
 
-$("race").textContent="RACE "+(race+1)+" OF 7 • "+r.name+" • "+r.distance;
+let clock=formatTime(now)+" IST";
+
+if(now<times[0]){
+clock+=" • First race in "+countdown(times[0]-now);
+}else if(now<times[times.length-1]+buffer){
+clock+=" • Race meeting scheduled";
+}else{
+clock+=" • Scheduled programme ended";
+}
+
+$("clock").textContent=clock;
+
+$("race").textContent="RACE "+(race+1)+" OF "+races.length+" • "+r.name+" • "+r.distance;
 
 r.horses.forEach((h,i)=>{
 $("h"+i).textContent=released?h[0]:"Selection pending";
@@ -237,23 +402,6 @@ $("toggle").onclick=()=>{
 auto=!auto;
 show();
 };
-
-$("full").onclick=async()=>{
-try{
-if(document.fullscreenElement){
-await document.exitFullscreen();
-}else{
-await document.documentElement.requestFullscreen();
-}
-}catch(e){
-alert("Full screen unavailable. Try Chrome on Samsung.");
-}
-};
-
-document.addEventListener("fullscreenchange",()=>{
-$("full").textContent=document.fullscreenElement?
-"Exit full screen":"Full screen";
-});
 
 setInterval(show,1000);
 show();
