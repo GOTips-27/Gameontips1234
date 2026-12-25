@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1220">
+
 <title>GameOnTips1234 | Indian Horse Racing Analysis</title>
+
 <meta name="description" content="Indian horse racing analysis, race form insights, trackwork and professional meeting PDF reports.">
 
 <link rel="icon" type="image/png" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
 <link rel="apple-touch-icon" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
 
 <style>
+
 :root {
   --bg:#0b1422;
   --panel:#162337;
@@ -21,7 +25,9 @@
   --green:#70d6a0;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 html {
   scroll-behavior:smooth;
@@ -41,7 +47,9 @@ a {
   text-decoration:none;
 }
 
-button,select { font:inherit; }
+button,select {
+  font:inherit;
+}
 
 header {
   position:sticky;
@@ -90,7 +98,9 @@ nav a {
   font-size:14px;
 }
 
-nav a:hover { color:var(--gold); }
+nav a:hover {
+  color:var(--gold);
+}
 
 .menu-button {
   display:none;
@@ -346,6 +356,117 @@ select {
   color:var(--muted);
 }
 
+/* RACECOURSE WISE ARCHIVES */
+
+#pastMeetings {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.archive-centre {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.archive-centre summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:17px 20px;
+  color:var(--gold);
+  font-weight:bold;
+  cursor:pointer;
+  list-style:none;
+}
+
+.archive-centre summary::-webkit-details-marker {
+  display:none;
+}
+
+.archive-centre summary::after {
+  content:"+";
+  font-size:22px;
+  line-height:1;
+}
+
+.archive-centre[open] summary::after {
+  content:"−";
+}
+
+.archive-centre[open] summary {
+  border-bottom:1px solid var(--line);
+}
+
+.archive-centre .meeting-grid {
+  padding:14px;
+}
+
+.archive-count {
+  margin-left:auto;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:normal;
+}
+
+/* SUBSCRIBE AND LIKE POPUP */
+
+#supportDialog {
+  background:#111c2d;
+  color:var(--white);
+  border:1px solid var(--gold);
+  border-radius:16px;
+  padding:25px;
+  width:min(420px,calc(100% - 28px));
+  max-height:90dvh;
+  overflow:auto;
+  text-align:center;
+}
+
+#supportDialog::backdrop {
+  background:rgba(0,0,0,.78);
+}
+
+#supportDialog .button {
+  display:flex;
+  width:100%;
+  margin:10px 0 0;
+  min-height:46px;
+  cursor:pointer;
+  text-align:center;
+}
+
+.support-logo {
+  display:block;
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  margin:0 auto 12px;
+}
+
+#supportDialog h2 {
+  margin:12px 0;
+}
+
+.support-close {
+  display:block;
+  margin-left:auto;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:0 8px;
+  font-size:26px;
+  cursor:pointer;
+  line-height:1.3;
+}
+
+/* FOOTER */
+
 footer {
   background:#080f1b;
   border-top:1px solid var(--line);
@@ -384,12 +505,16 @@ footer p {
 
 a:focus-visible,
 button:focus-visible,
-select:focus-visible {
+select:focus-visible,
+summary:focus-visible {
   outline:2px solid var(--gold);
   outline-offset:4px;
 }
 
+/* MOBILE RESPONSIVE DESIGN */
+
 @media(max-width:900px) {
+
   .menu-button {
     display:block;
   }
@@ -412,6 +537,7 @@ select:focus-visible {
 }
 
 @media(max-width:700px) {
+
   .header-inner {
     padding:10px 14px;
   }
@@ -457,6 +583,14 @@ select:focus-visible {
   .social {
     grid-template-columns:1fr;
   }
+
+  .archive-centre summary {
+    padding:14px;
+  }
+
+  .archive-centre .meeting-grid {
+    padding:10px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -464,15 +598,18 @@ select:focus-visible {
     scroll-behavior:auto;
   }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
   <div class="header-inner">
 
     <a class="brand" href="#home">
+
       <img
         class="brand-logo"
         src="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png"
@@ -481,6 +618,7 @@ select:focus-visible {
         height="54">
 
       <span>GAMEONTIPS1234</span>
+
     </a>
 
     <button
@@ -493,6 +631,7 @@ select:focus-visible {
     </button>
 
     <nav id="navigation">
+
       <a href="#home">Home</a>
       <a href="#latest">Latest PDF</a>
       <a href="#today">Today's Races</a>
@@ -500,9 +639,11 @@ select:focus-visible {
       <a href="#records">Past Records</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+
     </nav>
 
   </div>
+
 </header>
 
 <div class="hero" id="home">
@@ -544,12 +685,21 @@ select:focus-visible {
 <section id="latest">
 
   <div class="section-heading">
-    <div class="eyebrow">Latest Publication</div>
+
+    <div class="eyebrow">
+      Latest Publication
+    </div>
+
     <h2>Latest Analysis PDF</h2>
+
   </div>
 
   <div id="latestReports" class="meeting-grid">
-    <p class="muted">Loading reports...</p>
+
+    <p class="muted">
+      Loading reports...
+    </p>
+
   </div>
 
 </section>
@@ -557,9 +707,15 @@ select:focus-visible {
 <section id="today">
 
   <div class="section-heading">
-    <div class="eyebrow">Race Day</div>
+
+    <div class="eyebrow">
+      Race Day
+    </div>
+
     <h2>Today's Race Meetings</h2>
+
     <p class="muted" id="indiaDate"></p>
+
   </div>
 
   <div id="todayMeetings" class="meeting-grid"></div>
@@ -570,7 +726,9 @@ select:focus-visible {
 
   <div class="section-heading">
 
-    <div class="eyebrow">Race Calendar</div>
+    <div class="eyebrow">
+      Race Calendar
+    </div>
 
     <h2>Upcoming Meetings</h2>
 
@@ -590,13 +748,16 @@ select:focus-visible {
 
   <div class="section-heading">
 
-    <div class="eyebrow">Report Archive</div>
+    <div class="eyebrow">
+      Report Archive
+    </div>
 
     <h2>Past Race Records</h2>
 
     <p class="muted">
-      Browse previous meeting analysis PDFs
-      by racecourse.
+      Completed meeting reports are organised
+      by racecourse, with the newest reports first.
+      Open any centre to view its PDF history.
     </p>
 
   </div>
@@ -608,6 +769,7 @@ select:focus-visible {
   <br>
 
   <select id="courseFilter">
+
     <option value="all">All Racecourses</option>
     <option value="Bangalore">Bangalore</option>
     <option value="Mysore">Mysore</option>
@@ -617,6 +779,7 @@ select:focus-visible {
     <option value="Chennai">Chennai</option>
     <option value="Delhi">Delhi</option>
     <option value="Pune">Pune</option>
+
   </select>
 
   <div id="pastMeetings" class="meeting-grid"></div>
@@ -625,7 +788,9 @@ select:focus-visible {
 
 <section id="about" class="info-panel">
 
-  <div class="eyebrow">Our Platform</div>
+  <div class="eyebrow">
+    Our Platform
+  </div>
 
   <h2>About GameOnTips1234</h2>
 
@@ -651,7 +816,9 @@ select:focus-visible {
 
 <section id="contact" class="info-panel">
 
-  <div class="eyebrow">Our Community</div>
+  <div class="eyebrow">
+    Our Community
+  </div>
 
   <h2>Contact &amp; Follow Us</h2>
 
@@ -662,9 +829,11 @@ select:focus-visible {
   </p>
 
   <p>
+
     <a href="mailto:Gameontips1234@gmail.com">
       Gameontips1234@gmail.com
     </a>
+
   </p>
 
   <div class="social">
@@ -818,8 +987,8 @@ select:focus-visible {
     </p>
 
     <p class="notice">
-      Enable JavaScript for the latest reports
-      and automatic publication schedule.
+      Enable JavaScript for the full archive,
+      latest reports and automatic publication schedule.
     </p>
 
   </div>
@@ -845,11 +1014,13 @@ select:focus-visible {
   </p>
 
   <div class="footer-links">
+
     <a href="#latest">Latest PDF</a>
     <a href="#upcoming">Upcoming</a>
     <a href="#records">Archive</a>
     <a href="#about">About</a>
     <a href="#terms">Disclaimer</a>
+
   </div>
 
   <div class="footer-links">
@@ -875,9 +1046,11 @@ select:focus-visible {
   </div>
 
   <p>
+
     <a href="mailto:Gameontips1234@gmail.com">
       Gameontips1234@gmail.com
     </a>
+
   </p>
 
   <p class="notice">
@@ -891,6 +1064,58 @@ select:focus-visible {
 
 </footer>
 
+<!-- SUBSCRIBE AND LIKE POPUP -->
+
+<dialog
+  id="supportDialog"
+  aria-labelledby="supportTitle"
+  aria-describedby="supportDescription">
+
+  <button
+    type="button"
+    class="support-close"
+    id="supportClose"
+    aria-label="Close support prompt">
+    ×
+  </button>
+
+  <img
+    class="support-logo"
+    src="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png"
+    alt="GameOnTips1234">
+
+  <h2 id="supportTitle">
+    Support GameOnTips1234
+  </h2>
+
+  <p id="supportDescription" class="muted">
+    If you enjoy our race analysis, please
+    subscribe to our YouTube channel and
+    like the videos you find useful.
+    Thank you for your support!
+  </p>
+
+  <a class="button youtube"
+     href="https://www.youtube.com/@gameontips1234"
+     target="_blank"
+     rel="noopener noreferrer">
+     ▶ Subscribe &amp; Like on YouTube
+  </a>
+
+  <a class="button secondary"
+     id="continuePdf"
+     target="_blank"
+     rel="noopener noreferrer">
+     Continue to PDF
+  </a>
+
+  <p class="notice">
+    Optional support. No subscription or
+    like is required to open the report.
+  </p>
+
+</dialog>
+
 <script>
 
 /* AUTOMATIC PUBLICATION SETTINGS */
@@ -898,7 +1123,7 @@ select:focus-visible {
 const PUBLICATION_TIME = "11:00:00";
 const PUBLICATION_LABEL = "11:00 AM IST";
 
-/* DAILY RACE MEETING DATA */
+/* ALL RACE MEETING PDF RECORDS */
 
 const meetings = [
 
@@ -1081,7 +1306,7 @@ function getIndiaDate(now = new Date()) {
 
 }
 
-/* AUTOMATIC PDF PUBLICATION AT 11 AM IST */
+/* AUTOMATIC PDF RELEASE AT 11 AM IST */
 
 function isPublished(meeting,now = new Date()) {
 
@@ -1097,6 +1322,27 @@ function isPublished(meeting,now = new Date()) {
   return now.getTime() >= releaseTime.getTime();
 
 }
+
+/* AUTOMATIC ARCHIVE */
+
+function isArchived(meeting,now) {
+
+  if (!isPublished(meeting,now)) {
+    return false;
+  }
+
+  if (
+    meeting.completedAt &&
+    now.getTime() >= Date.parse(meeting.completedAt)
+  ) {
+    return true;
+  }
+
+  return meeting.date < getIndiaDate(now);
+
+}
+
+/* DATE FORMATTING */
 
 function formatDate(date) {
 
@@ -1128,6 +1374,8 @@ function escapeHTML(value) {
 
 }
 
+/* RACE MEETING CARD */
+
 function meetingCard(meeting,type,now) {
 
   const available = isPublished(meeting,now);
@@ -1136,18 +1384,22 @@ function meetingCard(meeting,type,now) {
   let statusClass = "soon";
 
   if (available) {
+
     status = "PDF AVAILABLE";
     statusClass = "available";
+
   }
 
   if (type === "archive" && available) {
+
     status = "ARCHIVED REPORT";
     statusClass = "archive";
+
   }
 
   const action = available
 
-    ? `<a class="button"
+    ? `<a class="button pdf-link"
           href="${escapeHTML(meeting.pdf)}"
           target="_blank"
           rel="noopener noreferrer">
@@ -1179,7 +1431,9 @@ function meetingCard(meeting,type,now) {
 
       <div class="card-top">
 
-        <span class="eyebrow">Race Meeting</span>
+        <span class="eyebrow">
+          Race Meeting
+        </span>
 
         <span class="status ${statusClass}">
           ${status}
@@ -1203,23 +1457,130 @@ function meetingCard(meeting,type,now) {
 
 }
 
+/* DISPLAY MEETING LIST */
+
 function renderList(id,list,type,now,emptyText) {
 
   const element = document.getElementById(id);
 
   const content = list.length
+
     ? list.map(m =>
         meetingCard(m,type,now)
       ).join("")
+
     : `<div class="empty">
          ${escapeHTML(emptyText)}
        </div>`;
 
-  if (element.innerHTML !== content) {
+  if (element.dataset.renderedContent !== content) {
+
     element.innerHTML = content;
+    element.dataset.renderedContent = content;
+
   }
 
 }
+
+/* SEPARATE RACECOURSE ARCHIVE FOLDERS */
+
+function renderArchive(list,selectedCourse,now) {
+
+  const element =
+    document.getElementById("pastMeetings");
+
+  const groups = new Map();
+
+  for (const meeting of list) {
+
+    if (
+      selectedCourse !== "all" &&
+      meeting.course !== selectedCourse
+    ) {
+      continue;
+    }
+
+    if (!groups.has(meeting.course)) {
+
+      groups.set(meeting.course,[]);
+
+    }
+
+    groups.get(meeting.course).push(meeting);
+
+  }
+
+  const names = [...groups.keys()]
+    .sort((a,b) => a.localeCompare(b));
+
+  const content = names.length
+
+    ? names.map(course => {
+
+        const reports = groups.get(course);
+
+        return `
+
+          <details
+            class="archive-centre"
+            data-centre="${escapeHTML(course)}">
+
+            <summary>
+
+              ${escapeHTML(course)}
+
+              <span class="archive-count">
+                ${reports.length}
+                ${reports.length === 1 ? "report" : "reports"}
+              </span>
+
+            </summary>
+
+            <div class="meeting-grid">
+
+              ${reports.map(m =>
+                meetingCard(m,"archive",now)
+              ).join("")}
+
+            </div>
+
+          </details>
+
+        `;
+
+      }).join("")
+
+    : `<div class="empty">
+         No previous reports available
+         for this racecourse.
+       </div>`;
+
+  if (element.dataset.renderedContent === content) {
+    return;
+  }
+
+  const openCentres = new Set(
+
+    [...element.querySelectorAll("details[open]")]
+      .map(el => el.dataset.centre)
+
+  );
+
+  element.innerHTML = content;
+  element.dataset.renderedContent = content;
+
+  element.querySelectorAll("details")
+    .forEach(el => {
+
+      el.open =
+        selectedCourse !== "all" ||
+        openCentres.has(el.dataset.centre);
+
+    });
+
+}
+
+/* AUTOMATIC WEBSITE DISPLAY */
 
 function renderWebsite() {
 
@@ -1234,31 +1595,41 @@ function renderWebsite() {
     today.slice(0,4);
 
   const published = meetings
+
     .filter(m => isPublished(m,now))
-    .sort((a,b) => b.date.localeCompare(a.date));
+
+    .sort((a,b) =>
+      b.date.localeCompare(a.date)
+    );
 
   const latest = published.length
+
     ? published.filter(m =>
         m.date === published[0].date
       )
+
     : [];
 
   const todayList = meetings
-    .filter(m => m.date === today);
+
+    .filter(m =>
+      m.date === today &&
+      !isArchived(m,now)
+    );
 
   const upcoming = meetings
+
     .filter(m => m.date > today)
-    .sort((a,b) => a.date.localeCompare(b.date));
+
+    .sort((a,b) =>
+      a.date.localeCompare(b.date)
+    );
 
   const selectedCourse =
     document.getElementById("courseFilter").value;
 
   const past = published.filter(m =>
-    m.date < today &&
-    (
-      selectedCourse === "all" ||
-      m.course === selectedCourse
-    )
+    isArchived(m,now)
   );
 
   renderList(
@@ -1285,12 +1656,10 @@ function renderWebsite() {
     "New race meetings will be announced soon."
   );
 
-  renderList(
-    "pastMeetings",
+  renderArchive(
     past,
-    "archive",
-    now,
-    "No previous reports available for this racecourse."
+    selectedCourse,
+    now
   );
 
 }
@@ -1330,8 +1699,7 @@ navigation.querySelectorAll("a")
       navigation.classList.remove("open");
 
       menuButton.setAttribute(
-        "aria-expanded",
-        "false"
+        "aria-expanded","false"
       );
 
       menuButton.textContent = "☰";
@@ -1340,16 +1708,125 @@ navigation.querySelectorAll("a")
 
   });
 
-/* AUTOMATIC REFRESH */
+/* YOUTUBE SUBSCRIBE AND LIKE REMINDER */
+
+const supportDialog =
+  document.getElementById("supportDialog");
+
+const continuePdf =
+  document.getElementById("continuePdf");
+
+const promptKey = "gotips_support_prompt_v1";
+
+/* SHOW AGAIN AFTER SEVEN DAYS */
+
+const reminderMs = 7 * 24 * 60 * 60 * 1000;
+
+let lastPrompt = 0;
+let promptSource = null;
+
+function promptRecentlySeen() {
+
+  try {
+
+    lastPrompt = Math.max(
+      lastPrompt,
+      Number(localStorage.getItem(promptKey)) || 0
+    );
+
+  } catch (_) {}
+
+  return Date.now() - lastPrompt < reminderMs;
+
+}
+
+function rememberPrompt() {
+
+  lastPrompt = Date.now();
+
+  try {
+
+    localStorage.setItem(
+      promptKey,
+      String(lastPrompt)
+    );
+
+  } catch (_) {}
+
+}
+
+/* DISPLAY POPUP BEFORE OPENING PDF */
+
+document.addEventListener("click",function(event){
+
+  const link =
+    event.target.closest("a.pdf-link");
+
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    promptRecentlySeen() ||
+    typeof supportDialog.showModal !== "function"
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+
+  promptSource = link;
+
+  continuePdf.href = link.href;
+
+  supportDialog.showModal();
+
+});
+
+document.getElementById("supportClose")
+  .addEventListener("click",function(){
+
+    supportDialog.close();
+
+  });
+
+continuePdf.addEventListener("click",function(){
+
+  rememberPrompt();
+
+  supportDialog.close();
+
+});
+
+supportDialog.addEventListener("close",function(){
+
+  rememberPrompt();
+
+  if (promptSource && promptSource.isConnected) {
+
+    promptSource.focus();
+
+  }
+
+});
+
+/* AUTOMATIC WEBSITE REFRESH */
 
 renderWebsite();
 
 setInterval(renderWebsite,1000);
 
 document.addEventListener("visibilitychange",function(){
+
   if (!document.hidden) {
+
     renderWebsite();
+
   }
+
 });
 
 window.addEventListener("pageshow",renderWebsite);
