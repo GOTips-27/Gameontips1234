@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -605,16 +606,13 @@ summary:focus-visible {
   <div class="header-inner">
 
     <a class="brand" href="#home">
-
       <img
         class="brand-logo"
         src="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png"
         alt="GameOnTips1234 Logo"
         width="54"
         height="54">
-
       <span>GAMEONTIPS1234</span>
-
     </a>
 
     <button
@@ -627,7 +625,6 @@ summary:focus-visible {
     </button>
 
     <nav id="navigation">
-
       <a href="#home">Home</a>
       <a href="#latest">Latest PDF</a>
       <a href="#today">Today's Races</a>
@@ -635,7 +632,6 @@ summary:focus-visible {
       <a href="#records">Past Records</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-
     </nav>
 
   </div>
@@ -746,7 +742,6 @@ summary:focus-visible {
   <br>
 
   <select id="courseFilter">
-
     <option value="all">All Racecourses</option>
     <option value="Bangalore">Bangalore</option>
     <option value="Mysore">Mysore</option>
@@ -756,7 +751,6 @@ summary:focus-visible {
     <option value="Chennai">Chennai</option>
     <option value="Delhi">Delhi</option>
     <option value="Pune">Pune</option>
-
   </select>
 
   <div id="pastMeetings" class="meeting-grid"></div>
@@ -985,13 +979,11 @@ summary:focus-visible {
   </p>
 
   <div class="footer-links">
-
     <a href="#latest">Latest PDF</a>
     <a href="#upcoming">Upcoming</a>
     <a href="#records">Archive</a>
     <a href="#about">About</a>
     <a href="#terms">Disclaimer</a>
-
   </div>
 
   <div class="footer-links">
@@ -1278,6 +1270,13 @@ const meetings = [
     date:"2026-12-29",
     races:6,
     pdf:"GameOnTips1234_Hyderabad_29Dec2026_Colour_Final.pdf"
+  },
+
+  {
+    course:"Mysore",
+    date:"2026-12-30",
+    races:7,
+    pdf:"GameOnTips1234_Mysore_30Dec2026_Colour_Final.pdf"
   }
 
 ];
@@ -1381,17 +1380,13 @@ function meetingCard(meeting,type,now) {
   let statusClass = "soon";
 
   if (available) {
-
     status = "PDF AVAILABLE";
     statusClass = "available";
-
   }
 
   if (type === "archive" && available) {
-
     status = "ARCHIVED REPORT";
     statusClass = "archive";
-
   }
 
   const action = available
@@ -1498,9 +1493,7 @@ function renderArchive(list,selectedCourse,now) {
     }
 
     if (!groups.has(meeting.course)) {
-
       groups.set(meeting.course,[]);
-
     }
 
     groups.get(meeting.course).push(meeting);
