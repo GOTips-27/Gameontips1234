@@ -1,8 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1220">
@@ -15,7 +13,6 @@
 <link rel="apple-touch-icon" href="403432D7-E0F2-4F66-AE58-E9DF25C10B04.png">
 
 <style>
-
 :root {
   --bg:#0b1422;
   --panel:#162337;
@@ -353,7 +350,7 @@ select {
   color:var(--muted);
 }
 
-/* RACECOURSE WISE ARCHIVES */
+/* RACECOURSE ARCHIVES */
 
 #pastMeetings {
   display:grid;
@@ -595,14 +592,12 @@ summary:focus-visible {
     scroll-behavior:auto;
   }
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
   <div class="header-inner">
 
     <a class="brand" href="#home">
@@ -635,7 +630,6 @@ summary:focus-visible {
     </nav>
 
   </div>
-
 </header>
 
 <div class="hero" id="home">
@@ -695,6 +689,17 @@ summary:focus-visible {
     <p class="muted" id="indiaDate"></p>
   </div>
 
+  <p class="notice" id="mysoreCancellation" hidden>
+    <strong>
+      Mysore, Wednesday, 30 December 2026 — meeting cancelled.
+    </strong>
+    <a href="https://mysoreraceclub.com/noticeDetails/1251"
+       target="_blank"
+       rel="noopener noreferrer">
+       Official club notice
+    </a>.
+  </p>
+
   <div id="todayMeetings" class="meeting-grid"></div>
 
 </section>
@@ -704,7 +709,6 @@ summary:focus-visible {
   <div class="section-heading">
 
     <div class="eyebrow">Race Calendar</div>
-
     <h2>Upcoming Meetings</h2>
 
     <p class="muted">
@@ -724,7 +728,6 @@ summary:focus-visible {
   <div class="section-heading">
 
     <div class="eyebrow">Report Archive</div>
-
     <h2>Past Race Records</h2>
 
     <p class="muted">
@@ -760,7 +763,6 @@ summary:focus-visible {
 <section id="about" class="info-panel">
 
   <div class="eyebrow">Our Platform</div>
-
   <h2>About GameOnTips1234</h2>
 
   <p class="muted">
@@ -786,7 +788,6 @@ summary:focus-visible {
 <section id="contact" class="info-panel">
 
   <div class="eyebrow">Our Community</div>
-
   <h2>Contact &amp; Follow Us</h2>
 
   <p class="muted">
@@ -974,9 +975,7 @@ summary:focus-visible {
 
   <strong>GAMEONTIPS1234</strong>
 
-  <p>
-    Indian Horse Racing Analysis · PDF Reports
-  </p>
+  <p>Indian Horse Racing Analysis · PDF Reports</p>
 
   <div class="footer-links">
     <a href="#latest">Latest PDF</a>
@@ -1015,7 +1014,7 @@ summary:focus-visible {
   </p>
 
   <p class="notice">
-    © <span id="year">2026</span> GameOnTips1234.
+    © <span id="year">2027</span> GameOnTips1234.
     All rights reserved.
   </p>
 
@@ -1273,10 +1272,17 @@ const meetings = [
   },
 
   {
-    course:"Mysore",
-    date:"2026-12-30",
-    races:7,
-    pdf:"GameOnTips1234_Mysore_30Dec2026_Colour_Final.pdf"
+    course:"Kolkata",
+    date:"2027-01-01",
+    races:10,
+    pdf:"GameOnTips1234_Kolkata_01Jan2027_Colour_Final.pdf"
+  },
+
+  {
+    course:"Bangalore",
+    date:"2027-01-02",
+    races:9,
+    pdf:"GameOnTips1234_Bangalore_02Jan2027_Colour_Final.pdf"
   }
 
 ];
@@ -1299,7 +1305,6 @@ function getIndiaDate(now = new Date()) {
     parts.find(p => p.type === type).value;
 
   return `${get("year")}-${get("month")}-${get("day")}`;
-
 }
 
 /* AUTOMATIC PDF RELEASE AT 11 AM IST */
@@ -1316,7 +1321,6 @@ function isPublished(meeting,now = new Date()) {
   );
 
   return now.getTime() >= releaseTime.getTime();
-
 }
 
 /* AUTOMATIC ARCHIVE */
@@ -1335,7 +1339,6 @@ function isArchived(meeting,now) {
   }
 
   return meeting.date < getIndiaDate(now);
-
 }
 
 /* DATE FORMATTING */
@@ -1575,8 +1578,10 @@ function renderArchive(list,selectedCourse,now) {
 function renderWebsite() {
 
   const now = new Date();
-
   const today = getIndiaDate(now);
+
+  document.getElementById("mysoreCancellation").hidden =
+    today !== "2026-12-30";
 
   document.getElementById("indiaDate").textContent =
     formatDate(today) + " · Indian Standard Time";
